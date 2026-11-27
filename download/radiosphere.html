@@ -281,6 +281,114 @@
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ============ Слои фона ============ */
+  #bg-layer{
+    position:fixed;inset:0;z-index:-3;
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    background-color:#0f0c29;
+    transition:background-image .4s,filter .3s;
+  }
+  #bg-layer.image{filter:blur(var(--bg-blur,0px)) saturate(1.05);transform:scale(1.04)}
+  #bg-overlay{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:#05030f;opacity:0;transition:opacity .3s;
+  }
+  /* Прячем цветные пятна при пользовательском фоне */
+  body.custom-bg::before,body.custom-bg::after{display:none}
+
+  /* ============ Кнопка настроек и панель ============ */
+  .settings-btn{
+    width:42px;height:42px;border-radius:12px;flex-shrink:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border);color:var(--text-dim);
+    transition:all .2s;
+  }
+  .settings-btn:hover{color:#fff;background:var(--glass-strong);transform:rotate(40deg)}
+  .settings-btn svg{width:20px;height:20px}
+  .settings-panel{
+    background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border);border-radius:var(--radius);
+    padding:clamp(12px,2vw,18px);margin-bottom:18px;box-shadow:var(--shadow);
+    display:none;animation:slideDown .25s ease;
+  }
+  .settings-panel.show{display:block}
+  @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .settings-title{font-weight:700;font-size:.95rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .settings-title svg{width:16px;height:16px;color:var(--accent-2)}
+  .settings-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .settings-group label{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text-mute);font-weight:600;display:block;margin-bottom:6px}
+  .preset-row{display:flex;gap:8px;flex-wrap:wrap}
+  .preset{
+    width:46px;height:34px;border-radius:9px;cursor:pointer;
+    border:2px solid transparent;transition:transform .12s,border-color .2s;
+    background-size:cover;background-position:center;
+  }
+  .preset:hover{transform:scale(1.07)}
+  .preset.active{border-color:#fff;box-shadow:0 0 0 2px var(--accent-2)}
+  .upload-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;
+    background:var(--glass-strong);border:1px dashed rgba(255,255,255,.35);
+    font-size:.85rem;font-weight:600;cursor:pointer;transition:background .2s;
+  }
+  .upload-btn:hover{background:rgba(255,255,255,.22)}
+  .upload-btn svg{width:15px;height:15px}
+  .range-row{display:flex;align-items:center;gap:10px}
+  .range-row input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:5px;background:rgba(255,255,255,.2);outline:none}
+  .range-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .range-row input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;cursor:pointer;border:none}
+  .range-val{font-size:.78rem;color:var(--text-dim);min-width:42px;text-align:right}
+  .settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+
+  /* ============ Панель «Сейчас играет» ============ */
+  .nowplaying{
+    background:var(--glass-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    border:1px solid var(--glass-border);border-radius:var(--radius);
+    padding:clamp(14px,2.5vw,22px);margin-bottom:18px;box-shadow:var(--shadow);
+    display:none;position:relative;overflow:hidden;
+  }
+  .nowplaying.show{display:flex;gap:clamp(14px,3vw,26px);align-items:center;flex-wrap:wrap}
+  .nowplaying::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,rgba(124,92,255,.18),rgba(0,224,255,.10));
+    pointer-events:none;
+  }
+  .np-cover{
+    width:clamp(96px,18vw,140px);height:clamp(96px,18vw,140px);border-radius:16px;flex-shrink:0;
+    background:linear-gradient(135deg,#3a2a7a,#1a1444);
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+    font-size:clamp(2rem,6vw,3rem);overflow:hidden;position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  .np-cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .np-body{flex:1;min-width:200px;position:relative}
+  .np-eyebrow{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent-2);
+    font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:6px;
+  }
+  .np-eyebrow .live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 8px var(--accent-2);animation:pulse 1.6s infinite}
+  .np-track{
+    font-size:clamp(1.1rem,3vw,1.5rem);font-weight:800;line-height:1.2;margin-bottom:4px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .np-artist{font-size:clamp(.95rem,2.2vw,1.1rem);color:#cbb8ff;font-weight:600;margin-bottom:2px}
+  .np-album{font-size:.85rem;color:var(--text-dim);font-style:italic}
+  .np-station{font-size:.8rem;color:var(--text-mute);margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .np-station b{color:var(--text-dim);font-weight:600}
+  .np-foot{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .np-refresh{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+    font-size:.78rem;font-weight:600;transition:background .2s;
+  }
+  .np-refresh:hover{background:rgba(255,255,255,.22)}
+  .np-refresh svg{width:14px;height:14px}
+  .np-refresh.spinning svg{animation:spin 1s linear infinite}
+  .np-updated{font-size:.72rem;color:var(--text-mute)}
+  .np-nometa{color:var(--text-dim);font-size:.88rem;line-height:1.5}
+  .np-loading{color:var(--text-mute);font-size:.88rem;display:flex;align-items:center;gap:8px}
+  .np-loading .mini-spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--accent-2);border-radius:50%;animation:spin .8s linear infinite}
+
   /* ============ Адаптив ============ */
   @media (max-width:720px){
     .header-stats{width:100%;justify-content:space-between}
@@ -294,15 +402,21 @@
     .card-title{font-size:.88rem}
     .vol-wrap{display:none}
     .now-cover{width:44px;height:44px;font-size:1rem}
+    .settings-grid{grid-template-columns:1fr}
+    .np-body{width:100%;flex-basis:100%}
   }
   @media (max-width:420px){
     .grid{grid-template-columns:repeat(2,1fr)}
     .card-tags{display:none}
     .card-stats{font-size:.66rem}
+    .nowplaying{flex-direction:column;text-align:center}
+    .nowplaying .np-eyebrow,.nowplaying .np-foot{justify-content:center}
   }
 </style>
 </head>
 <body>
+<div id="bg-layer"></div>
+<div id="bg-overlay"></div>
 <div class="app">
   <header>
     <div class="logo"><span class="dot"></span> Radiosphere</div>
@@ -314,7 +428,67 @@
       <span>Станций: <b id="stat-total">—</b></span>
       <span>В списке: <b id="stat-shown">—</b></span>
     </div>
+    <button class="settings-btn" id="settings-btn" title="Настройки фона" aria-label="Настройки фона">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
   </header>
+
+  <!-- Панель настроек фона -->
+  <div class="settings-panel" id="settings-panel">
+    <div class="settings-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 16 5-5 4 4 4-4 5 5"/></svg>
+      Фон приложения
+    </div>
+    <div class="settings-grid">
+      <div class="settings-group">
+        <label>Готовые пресеты</label>
+        <div class="preset-row" id="preset-row"></div>
+      </div>
+      <div class="settings-group">
+        <label>Своё изображение</label>
+        <label class="upload-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+          Загрузить с устройства
+          <input type="file" id="bg-upload" accept="image/*" hidden>
+        </label>
+      </div>
+      <div class="settings-group">
+        <label>Размытие фона: <span class="range-val" id="blur-val">0px</span></label>
+        <div class="range-row">
+          <input type="range" id="bg-blur" min="0" max="30" value="0">
+        </div>
+      </div>
+      <div class="settings-group">
+        <label>Затемнение: <span class="range-val" id="dim-val">0%</span></label>
+        <div class="range-row">
+          <input type="range" id="bg-dim" min="0" max="85" value="0">
+        </div>
+      </div>
+    </div>
+    <div class="settings-actions">
+      <button class="btn btn-ghost" id="bg-reset">Сбросить фон</button>
+      <span style="font-size:.75rem;color:var(--text-mute);align-self:center">Своё изображение хранится только в этом браузере</span>
+    </div>
+  </div>
+
+  <!-- Панель «Сейчас играет» -->
+  <div class="nowplaying" id="nowplaying">
+    <div class="np-cover" id="np-cover">♪</div>
+    <div class="np-body">
+      <div class="np-eyebrow"><span class="live-dot"></span> Сейчас в эфире</div>
+      <div class="np-track" id="np-track">—</div>
+      <div class="np-artist" id="np-artist"></div>
+      <div class="np-album" id="np-album"></div>
+      <div class="np-station" id="np-station"></div>
+      <div class="np-foot">
+        <button class="np-refresh" id="np-refresh" title="Обновить информацию о треке">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Обновить
+        </button>
+        <span class="np-updated" id="np-updated"></span>
+      </div>
+    </div>
+  </div>
 
   <div class="tabs">
     <button class="tab active" data-tab="all">Все</button>
@@ -442,6 +616,18 @@ const player = $("player"), playBtn = $("play-btn"), playIcon = $("play-icon"),
 const statTotal = $("stat-total"), statShown = $("stat-shown");
 const cntFav = $("cnt-fav"), cntHist = $("cnt-hist");
 const toastEl = $("toast");
+
+// Фон
+const bgLayer = $("bg-layer"), bgOverlay = $("bg-overlay");
+const settingsBtn = $("settings-btn"), settingsPanel = $("settings-panel");
+const presetRow = $("preset-row"), bgUpload = $("bg-upload"),
+      bgBlur = $("bg-blur"), bgDim = $("bg-dim"),
+      blurVal = $("blur-val"), dimVal = $("dim-val"), bgReset = $("bg-reset");
+
+// Сейчас играет
+const nowplayingEl = $("nowplaying"), npCover = $("np-cover"), npTrack = $("np-track"),
+      npArtist = $("np-artist"), npAlbum = $("np-album"), npStation = $("np-station"),
+      npRefresh = $("np-refresh"), npUpdated = $("np-updated");
 
 // Аудио-элемент
 const audio = new Audio();
@@ -708,6 +894,8 @@ function playStation(s){
   loadline.classList.add("active");
   updatePlayerUI();
   renderGrid(); // чтобы подсветить карточку
+  // Запускаем опрос метаданных «сейчас играет»
+  startNowPlayingPoll(s);
 }
 function togglePlay(){
   if(!state.current) return;
@@ -730,6 +918,8 @@ function stopPlayer(){
   state.playing = false;
   updatePlayerUI();
   renderGrid();
+  stopNowPlayingPoll();
+  nowplayingEl.classList.remove("show");
 }
 function updatePlayerUI(){
   const s = state.current;
@@ -873,9 +1063,454 @@ document.addEventListener("keydown", e=>{
   }
 });
 
+/* =========================================================
+   Фон приложения: пресеты, загрузка своего изображения,
+   размытие и затемнение. Сохраняется в localStorage.
+   ========================================================= */
+const BG_PRESETS = [
+  {id:"default", name:"По умолчанию", css:"linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%)"},
+  {id:"sunset",  name:"Закат",  css:"linear-gradient(135deg,#ff6e7f,#bfe9ff)"},
+  {id:"aurora",  name:"Аврора", css:"linear-gradient(135deg,#00c9ff,#92fe9d)"},
+  {id:"violet",  name:"Фиолет", css:"linear-gradient(135deg,#5b247a,#1bcedf)"},
+  {id:"fire",    name:"Пламя",  css:"linear-gradient(135deg,#f12711,#f5af19)"},
+  {id:"ocean",   name:"Океан",  css:"linear-gradient(135deg,#2193b0,#6dd5ed)"},
+  {id:"forest",  name:"Лес",    css:"linear-gradient(135deg,#134e5e,#71b280)"},
+  {id:"candy",   name:"Карамель", css:"linear-gradient(135deg,#ee9ca7,#ffdde1)"},
+  {id:"dark",    name:"Тёмный", css:"linear-gradient(135deg,#000000,#434343)"},
+  {id:"img1", name:"Горы", img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=70"},
+  {id:"img2", name:"Космос", img:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600&q=70"},
+  {id:"img3", name:"Звёзды", img:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1600&q=70"}
+];
+
+function loadBgSettings(){
+  try{
+    return JSON.parse(localStorage.getItem("rs_bg")||"{}");
+  }catch(e){ return {}; }
+}
+function saveBgSettings(s){ localStorage.setItem("rs_bg", JSON.stringify(s)); }
+
+function applyBg(){
+  const s = loadBgSettings();
+  // Слой затемнения
+  const dim = Number(s.dim||0);
+  bgOverlay.style.opacity = dim/100;
+  // Размытие
+  const blur = Number(s.blur||0);
+  document.documentElement.style.setProperty("--bg-blur", blur+"px");
+  blurVal.textContent = blur+"px";
+  dimVal.textContent = dim+"%";
+  bgBlur.value = blur; bgDim.value = dim;
+
+  if(s.type === "image" && s.image){
+    // Свое или пресет-изображение
+    bgLayer.style.background = "url(\""+s.image+"\") center/cover no-repeat, #0f0c29";
+    bgLayer.classList.add("image");
+    document.body.classList.add("custom-bg");
+  }else if(s.type === "gradient" && s.css){
+    bgLayer.style.background = s.css;
+    bgLayer.classList.remove("image");
+    document.body.classList.add("custom-bg");
+  }else{
+    // По умолчанию — прозрачный слой, виден body-градиент с пятнами
+    bgLayer.style.background = "transparent";
+    bgLayer.classList.remove("image");
+    document.body.classList.remove("custom-bg");
+  }
+  // Подсветка активного пресета
+  document.querySelectorAll(".preset").forEach(p=>{
+    p.classList.toggle("active", p.dataset.id === (s.presetId||"default"));
+  });
+}
+
+function setBgPreset(p){
+  const s = loadBgSettings();
+  if(p.img){
+    s.type = "image"; s.image = p.img; s.presetId = p.id; s.css = null;
+  }else{
+    s.type = "gradient"; s.css = p.css; s.presetId = p.id; s.image = null;
+  }
+  saveBgSettings(s);
+  applyBg();
+  toast("Фон: "+p.name);
+}
+
+function renderPresets(){
+  presetRow.innerHTML = "";
+  BG_PRESETS.forEach(p=>{
+    const el = document.createElement("div");
+    el.className = "preset";
+    el.dataset.id = p.id;
+    el.title = p.name;
+    el.setAttribute("role","button");
+    el.setAttribute("aria-label","Фон: "+p.name);
+    if(p.img){
+      el.style.backgroundImage = "url(\""+p.img+"\")";
+    }else{
+      el.style.background = p.css;
+    }
+    el.addEventListener("click", ()=>setBgPreset(p));
+    presetRow.appendChild(el);
+  });
+}
+
+// Кнопка настроек — раскрыть/свернуть панель
+settingsBtn.addEventListener("click", ()=>{
+  settingsPanel.classList.toggle("show");
+});
+// Загрузка своего изображения
+bgUpload.addEventListener("change", e=>{
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  if(file.size > 5*1024*1024){ toast("Файл слишком большой (макс. 5 МБ)"); return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const s = loadBgSettings();
+    s.type = "image"; s.image = reader.result; s.presetId = "custom";
+    saveBgSettings(s);
+    applyBg();
+    toast("Фон обновлён");
+  };
+  reader.onerror = ()=>toast("Не удалось прочитать файл");
+  reader.readAsDataURL(file);
+  e.target.value = ""; // разрешить повторный выбор того же файла
+});
+// Размытие / затемнение
+bgBlur.addEventListener("input", ()=>{
+  const s = loadBgSettings();
+  s.blur = Number(bgBlur.value);
+  saveBgSettings(s);
+  applyBg();
+});
+bgDim.addEventListener("input", ()=>{
+  const s = loadBgSettings();
+  s.dim = Number(bgDim.value);
+  saveBgSettings(s);
+  applyBg();
+});
+// Сброс
+bgReset.addEventListener("click", ()=>{
+  localStorage.removeItem("rs_bg");
+  applyBg();
+  toast("Фон сброшен");
+});
+
+/* =========================================================
+   «Сейчас играет»: извлечение метаданных из потока (ICY/StreamTitle)
+   и поиск артиста/трека/обложки/альбома через iTunes Search API.
+   ========================================================= */
+const npState = {
+  station: null,      // текущая станция для метаданных
+  lastTitle: null,    // последний полученный StreamTitle
+  pollTimer: null,    // таймер опроса
+  fetching: false,
+  itunesBusy: false
+};
+
+// Простой CORS-прокси-чередователь. radio-browser позволяет CORS, но сами потоки — нет,
+// поэтому StreamTitle читаем через публичные прокси с потоковым режимом.
+const CORS_PROXIES = [
+  u => "https://corsproxy.io/?url="+encodeURIComponent(u),
+  u => "https://api.allorigins.win/raw?url="+encodeURIComponent(u),
+  u => "https://cors.eu.org/"+u
+];
+
+function showNowPlaying(s){
+  if(!s){ nowplayingEl.classList.remove("show"); return; }
+  nowplayingEl.classList.add("show");
+  npStation.innerHTML = '<b>Станция:</b> '+escapeHtml(s.name||"")+
+    (s.country?' · <span class="flag">'+countryFlag(s.countrycode)+'</span> '+escapeHtml(s.country):'')+
+    (s.bitrate?' · '+escapeHtml(s.bitrate)+' kbps':'');
+  npCover.textContent = coverText(s.name);
+  npCover.innerHTML = ""; // сброс
+  if(s.favicon){
+    const img = new Image();
+    img.onload = ()=>{ npCover.innerHTML=""; npCover.appendChild(img); };
+    img.onerror = ()=>{ npCover.textContent = coverText(s.name); };
+    img.src = s.favicon;
+  }else{
+    npCover.textContent = coverText(s.name);
+  }
+  npTrack.textContent = "—";
+  npArtist.textContent = "";
+  npAlbum.textContent = "";
+  npUpdated.textContent = "";
+}
+
+function setNpStatus(kind, msg){
+  if(kind === "loading"){
+    npTrack.innerHTML = '<span class="np-loading"><span class="mini-spin"></span>'+escapeHtml(msg||"Определяем трек…")+'</span>';
+    npArtist.textContent = ""; npAlbum.textContent = "";
+  }else if(kind === "nometa"){
+    npTrack.innerHTML = '<span class="np-nometa">'+escapeHtml(msg||"Эта станция не передаёт название трека.")+'</span>';
+    npArtist.textContent = ""; npAlbum.textContent = "";
+  }
+}
+
+// Останавливаем предыдущий опрос
+function stopNowPlayingPoll(){
+  if(npState.pollTimer){ clearInterval(npState.pollTimer); npState.pollTimer = null; }
+  npState.fetching = false;
+}
+
+/**
+ * Извлекаем StreamTitle из потока.
+ * Стратегия:
+ *  1) Прямой fetch с заголовком Icy-MetaData: 1 — если CORS разрешён сервером,
+ *     читаем заголовок icy-metaint и парсим ICY-фреймы по смещениям.
+ *  2) Иначе — через потоковый CORS-прокси (corsproxy.io) с тем же парсингом.
+ * ICY-фрейм: после каждых metaint байт идёт 1 байт длины (×16),
+ * затем [длина×16] байт текста вида "StreamTitle='...';StreamUrl='...';".
+ */
+async function fetchStreamTitle(url){
+  // Сначала пробуем напрямую
+  let title = await tryReadIcy(url, null);
+  if(title !== null) return title;
+  // Через прокси
+  for(const mk of [0,1]){
+    const proxy = CORS_PROXIES[mk];
+    title = await tryReadIcy(url, proxy);
+    if(title !== null) return title;
+  }
+  return null;
+}
+
+async function tryReadIcy(url, proxyFn){
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(), 12000);
+  try{
+    const target = proxyFn ? proxyFn(url) : url;
+    const res = await fetch(target, {
+      signal: controller.signal,
+      headers: proxyFn ? {} : {"Icy-MetaData":"1"}
+    });
+    if(!res.ok && res.status!==0) throw new Error("HTTP "+res.status);
+    const metaint = parseInt(res.headers.get("icy-metaint") || "0", 10);
+    const reader = res.body.getReader();
+    // Если metaint известен — парсим ICY-фреймы.
+    if(metaint > 0){
+      return await readIcyFrames(reader, metaint);
+    }
+    // Иначе — ищем StreamTitle в первых байтах (некоторые прокси отдают текст).
+    return await scanForStreamTitle(reader);
+  }catch(e){
+    return null;
+  }finally{
+    clearTimeout(timeout);
+  }
+}
+
+// Чтение ICY-фреймов: пропускаем metaint байт аудио, затем 1 байт длины,
+// затем [len*16] байт метаданных. Повторяем, пока не найдём StreamTitle
+// или не превысим лимит (~1 МБ).
+async function readIcyFrames(reader, metaint){
+  const MAX_BYTES = 1048576;
+  let total = 0;
+  const decoder = new TextDecoder("utf-8");
+  let audioBuf = 0;
+  let collecting = null; // {need, data}
+  while(total < MAX_BYTES){
+    const {done, value} = await reader.read();
+    if(done) break;
+    let chunk = value;
+    total += chunk.length;
+    if(!collecting){
+      // накапливаем аудио-байты до metaint
+      if(audioBuf + chunk.length < metaint){
+        audioBuf += chunk.length;
+        continue;
+      }
+      // в chunk достигаем границы metaint
+      const offset = metaint - audioBuf;
+      audioBuf = 0;
+      // байт длины фрейма метаданных
+      if(offset >= chunk.length){
+        // граница ровно на конце chunk — ждём следующий
+        continue;
+      }
+      const metaLen = chunk[offset] * 16;
+      if(metaLen === 0){
+        // пустой фрейм метаданных — продолжаем
+        continue;
+      }
+      const rest = chunk.subarray(offset+1);
+      if(rest.length >= metaLen){
+        const meta = decoder.decode(rest.subarray(0, metaLen));
+        const t = parseStreamTitle(meta);
+        try{ reader.cancel(); }catch(e){}
+        return t;
+      }else{
+        collecting = {need: metaLen, data: rest};
+      }
+    }else{
+      // догребаем недостающие байты метаданных
+      const need = collecting.need - collecting.data.length;
+      if(chunk.length >= need){
+        const meta = decoder.decode(concatU8(collecting.data, chunk.subarray(0, need)));
+        const t = parseStreamTitle(meta);
+        try{ reader.cancel(); }catch(e){}
+        return t;
+      }else{
+        collecting.data = concatU8(collecting.data, chunk);
+      }
+    }
+  }
+  try{ reader.cancel(); }catch(e){}
+  return null;
+}
+function concatU8(a, b){
+  const r = new Uint8Array(a.length + b.length);
+  r.set(a, 0); r.set(b, a.length);
+  return r;
+}
+
+// Если metaint неизвестен — сканируем поток как текст и ищем StreamTitle
+async function scanForStreamTitle(reader){
+  const MAX = 524288;
+  let acc = "", total = 0;
+  const decoder = new TextDecoder("utf-8");
+  while(total < MAX){
+    const {done, value} = await reader.read();
+    if(done) break;
+    acc += decoder.decode(value, {stream:true});
+    total += value.length;
+    const t = parseStreamTitle(acc);
+    if(t){ try{ reader.cancel(); }catch(e){} return t; }
+  }
+  try{ reader.cancel(); }catch(e){}
+  return null;
+}
+function parseStreamTitle(text){
+  if(!text) return null;
+  const m = text.match(/StreamTitle\s*=\s*'([^']*)'/i) || text.match(/StreamTitle\s*=\s*"([^"]*)"/i);
+  if(!m) return null;
+  let t = m[1];
+  // Иногда встречается StreamUrl=... прямо после — обрежем
+  t = t.split(/StreamUrl/i)[0];
+  t = t.trim();
+  return t || null;
+}
+
+// Разбор «Artist - Title» или «Title»
+function splitArtistTitle(raw){
+  if(!raw) return {artist:null, title:null};
+  raw = raw.trim();
+  // Частые разделители
+  const sep = raw.indexOf(" - ");
+  if(sep > 0 && sep < raw.length-3){
+    return {artist: raw.slice(0,sep).trim(), title: raw.slice(sep+3).trim()};
+  }
+  // Формат "Artist – Title" (en-dash)
+  const sep2 = raw.indexOf(" – ");
+  if(sep2 > 0) return {artist: raw.slice(0,sep2).trim(), title: raw.slice(sep2+3).trim()};
+  return {artist:null, title: raw};
+}
+
+// Поиск трека в iTunes Search API (CORS открыт, без ключа)
+async function fetchItunes(artist, track){
+  if(npState.itunesBusy) return null;
+  npState.itunesBusy = true;
+  try{
+    const term = [artist, track].filter(Boolean).join(" ");
+    if(!term) return null;
+    const url = "https://itunes.apple.com/search?term="+encodeURIComponent(term)+
+      "&media=music&entity=song&limit=1";
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(), 8000);
+    const res = await fetch(url, {signal:controller.signal});
+    clearTimeout(timeout);
+    if(!res.ok) return null;
+    const data = await res.json();
+    if(data.results && data.results.length>0){
+      return data.results[0];
+    }
+    return null;
+  }catch(e){ return null; }
+  finally{ npState.itunesBusy = false; }
+}
+
+function applyTrackMeta(rawTitle){
+  if(!rawTitle){
+    setNpStatus("nometa", "Эта станция не передаёт название трека.");
+    npState.lastTitle = null;
+    npUpdated.textContent = "";
+    return;
+  }
+  npUpdated.textContent = "Обновлено: " + new Date().toLocaleTimeString("ru-RU");
+  const prevTitle = npState.lastTitle;
+  npState.lastTitle = rawTitle;
+  const {artist, title} = splitArtistTitle(rawTitle);
+  npTrack.textContent = title || rawTitle;
+  npArtist.textContent = artist || "";
+  npAlbum.textContent = "";
+  // Запоминаем, к какой станции относится текущий показ
+  const stationRef = npState.station;
+  // Ищем в iTunes обложку/альбом/артиста
+  if(artist && title){
+    fetchItunes(artist, title).then(r=>{
+      if(!r) return;
+      // Если станция сменилась, игнорируем устаревший ответ
+      if(npState.station !== stationRef) return;
+      if(npState.lastTitle !== rawTitle) return;
+      npArtist.textContent = r.artistName || artist;
+      npAlbum.textContent = r.collectionName ? "Альбом: " + r.collectionName : "";
+      if(r.artworkUrl100){
+        const hi = r.artworkUrl100.replace("100x100","300x300");
+        npCover.innerHTML = "";
+        const img = new Image();
+        img.src = hi;
+        npCover.appendChild(img);
+      }
+    });
+  }
+}
+
+async function pollNowPlaying(){
+  if(!npState.station || npState.fetching) return;
+  npState.fetching = true;
+  npRefresh.classList.add("spinning");
+  try{
+    const url = npState.station.url_resolved || npState.station.url;
+    const title = await fetchStreamTitle(url);
+    if(title){
+      applyTrackMeta(title);
+    }else{
+      // Возможно, станция не передаёт метаданные
+      if(!npState.lastTitle){
+        setNpStatus("nometa", "Эта станция не передаёт название трека в потоке.");
+      }
+    }
+  }catch(e){
+    // молча — повторим позже
+  }finally{
+    npState.fetching = false;
+    npRefresh.classList.remove("spinning");
+  }
+}
+
+function startNowPlayingPoll(station){
+  stopNowPlayingPoll();
+  npState.station = station;
+  npState.lastTitle = null;
+  showNowPlaying(station);
+  setNpStatus("loading", "Определяем текущий трек…");
+  // Первый запрос сразу
+  pollNowPlaying().then(()=>{
+    // затем каждые 25 секунд
+    npState.pollTimer = setInterval(pollNowPlaying, 25000);
+  });
+}
+
+npRefresh.addEventListener("click", ()=>{
+  if(!npState.station) return;
+  setNpStatus("loading", "Обновляем…");
+  pollNowPlaying();
+});
+
 /* ---------- Старт ---------- */
 async function init(){
   updateCounts();
+  renderPresets();
+  applyBg();
   await loadFilters();
   await loadStations();
 }
